@@ -12,7 +12,7 @@ title                    : "Shiwei Chen"
 title_separator          : "-"
 name                     : &name "Shiwei Chen(陈时威)"
 description              : &description "M.Eng Student at Nanyang Technological University."
-url                      : https://csw0109.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
+url                      : https://chenshiwei.cc # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "csw0109/csw0109.github.io"
 
