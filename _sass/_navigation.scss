@@ -202,6 +202,16 @@
     z-index: 100;
   }
 
+  a:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #1f63b5;
+    outline-offset: 3px;
+  }
+
   .visible-links {
     display: table;
 
