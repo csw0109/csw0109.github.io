@@ -101,12 +101,12 @@ redirect_from:
     <h2 id="honors">Honors</h2>
     <div class="cv-entry">
       <h3>NTU Research Scholarship</h3>
-      <p class="cv-date">2024 – Present</p>
+      <p class="cv-date">2025 – Present</p>
       <p class="cv-entry-detail"><em>Nanyang Technological University</em></p>
     </div>
     <div class="cv-entry">
       <h3>Sun Yat-sen University Scholarship</h3>
-      <p class="cv-date">2020 – 2024</p>
+      <p class="cv-date">2021 – 2024</p>
       <p class="cv-entry-detail"><em>Sun Yat-sen University</em></p>
     </div>
   </section>
