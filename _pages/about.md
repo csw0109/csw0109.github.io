@@ -311,7 +311,11 @@ I am a Master of Engineering (M.Eng.) student in the College of Computing and Da
 <section class="latest-news" id="news">
   <h2 class="latest-news-title">News</h2>
   <ul class="news-list">
-  <li>
+    <li>
+      <span class="news-text"><a href="https://doi.org/10.1109/TVCG.2026.3759284">GlyphWeaver</a> was published in <em>IEEE TVCG</em>.</span>
+      <time class="news-date" datetime="2026-12-02">Dec, 2026</time>
+    </li>
+    <li>
       <span class="news-text">Presented my first paper, <a href="https://arxiv.org/abs/2603.21286">ReasonDiag</a> at EuroVis 2026📍.</span>
       <span class="news-date">Jun, 2026</span>
     </li>

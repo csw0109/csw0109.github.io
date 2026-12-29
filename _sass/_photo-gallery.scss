@@ -1,0 +1,37 @@
+#main.photo-gallery {
+  margin-top: 1rem;
+}
+
+.photo-gallery__photos {
+  --photo-gap: 8px;
+  columns: 2;
+  column-gap: var(--photo-gap);
+
+  @media (min-width: 700px) {
+    columns: 3;
+  }
+
+  @media (min-width: 1080px) {
+    columns: 4;
+  }
+}
+
+.photo-gallery__photo {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: var(--photo-gap);
+  vertical-align: top;
+  break-inside: avoid;
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline: 2px solid $link-color;
+    outline-offset: 2px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

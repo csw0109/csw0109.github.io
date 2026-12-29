@@ -1,44 +1,36 @@
 ---
-layout: archive
+layout: default
 title: "Gallery"
 permalink: /gallery/
-author_profile: true
 ---
 
-{% include base_path %}
+{%- capture curated_files -%}
+  {%- for photo in site.data.gallery -%}{{ photo.file }}.jpg|{%- endfor -%}
+{%- endcapture -%}
+{% assign curated_files = curated_files | split: '|' %}
 
-
-<style>
-    .justified-gallery {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-        /* Small gap between photos */
-    }
-
-    /* 
-   * The trick for justified gallery:
-   * Items grow to fill rows. 
-   * Last row shouldn't stretch too crazy, handled by ::after logic usually,
-   * or just letting it be naturally left-aligned or handled by flex-grow limits.
-   */
-
-    .justified-gallery::after {
-        content: '';
-        flex-grow: 999999999;
-        min-width: 200px;
-    }
-</style>
-
-<div class="justified-gallery">
-    {% for file in site.static_files %}
-    {% if file.path contains 'images/MyLife' %}
-    {% assign ext = file.extname | downcase %}
-    {% if ext == '.jpg' or ext == '.png' or ext == '.jpeg' %}
-    {% assign filename = file.path | split: '/' | last %}
-    {% assign caption = filename | split: '.' | first %}
-    {% include gallery-item.html image_src=file.path caption=caption %}
-    {% endif %}
-    {% endif %}
+<main id="main" class="photo-gallery" aria-label="Gallery">
+  <div class="photo-gallery__photos">
+    {% for photo in site.data.gallery %}
+      {% assign loading = 'lazy' %}
+      {% if forloop.first %}
+        {% assign loading = 'eager' %}
+      {% endif %}
+      {% include gallery-item.html photo=photo loading=loading %}
     {% endfor %}
-</div>
+
+    {% for file in site.static_files %}
+      {% assign directory = file.path | split: '/' | pop | join: '/' %}
+      {% assign extension = file.extname | downcase %}
+      {% if directory == '/images/MyLife' %}
+        {% unless curated_files contains file.name %}
+          {% if extension == '.jpg' or extension == '.jpeg' or extension == '.png' %}
+            {% include gallery-item.html original=file.path loading='lazy' %}
+          {% endif %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</main>
+
+<script src="{{ '/assets/js/gallery.js' | relative_url }}" defer></script>
